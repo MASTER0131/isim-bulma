@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>İsim Sorgu Merkezi</title>
+    <style>
+        @keyframes rotate-glow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .glow-effect { animation: rotate-glow 10s linear infinite; transition: all 2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-950 text-white flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="relative w-80 h-80 flex items-center justify-center">
+        <div id="otomatikIsik" class="glow-effect absolute inset-0 rounded-full blur-3xl opacity-30 shadow-[0_0_100px_rgba(0,0,0,0.5)]"></div>
+        
+        <div id="anaDaire" class="relative w-full h-full rounded-full bg-slate-900 border-2 border-white/10 flex flex-col items-center justify-center p-10 shadow-inner transition-all duration-1000">
+            <form action="/sorgula" method="POST" class="w-full text-center">
+                <span class="text-[10px] tracking-[0.4em] text-blue-500 font-bold mb-4 block">NÜFUS SORGULAMA</span>
+                <input type="text" name="isim" placeholder="İSİM..." required
+                    class="w-full bg-transparent border-b border-slate-700 text-2xl text-center outline-none focus:border-white transition-all mb-8 uppercase">
+                <button type="submit" class="bg-white text-black px-8 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform active:scale-95">SORGULA</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-12 w-full max-w-sm space-y-3">
+        <% gecmisSorgular.forEach(item => { %>
+            <div class="bg-slate-900/50 border border-white/5 p-4 rounded-2xl flex justify-between items-center backdrop-blur-md">
+                <span class="font-bold text-slate-300"><%= item.isim %></span>
+                <span class="<%= item.basari ? 'text-emerald-400' : 'text-red-500' %> font-black text-xl"><%= item.miktar %></span>
+            </div>
+        <% }) %>
+    </div>
+
+    <script>
+        const isik = document.getElementById('otomatikIsik');
+        const daire = document.getElementById('anaDaire');
+        
+        function renkDegistir() {
+            const r = Math.floor(Math.random() * 255);
+            const g = Math.floor(Math.random() * 255);
+            const b = Math.floor(Math.random() * 255);
+            const yeniRenk = `rgb(${r}, ${g}, ${b})`;
+            
+            isik.style.backgroundColor = yeniRenk;
+            daire.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.3)`;
+        }
+
+        setInterval(renkDegistir, 3000); // 3 saniyede bir renk değişir
+        renkDegistir();
+    </script>
+</body>
+</html>

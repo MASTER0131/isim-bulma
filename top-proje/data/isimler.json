@@ -1,0 +1,24 @@
+[
+  {
+    "isim": "ALI",
+    "miktar": "625.004",
+    "tarih": "12:32:56",
+    "basari": true
+  },
+  {
+    "isim": "BBF",
+    "miktar": "0",
+    "tarih": "12:32:15",
+    "basari": false
+  },
+  {
+    "isim": "AHMET",
+    "miktar": "373.623",
+    "renk": "#73a87d"
+  },
+  {
+    "isim": "UFUK",
+    "miktar": "423.147",
+    "renk": "#33b8c4"
+  }
+]
